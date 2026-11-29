@@ -1,22 +1,23 @@
-"""Entry program for make.fun news-image-20261129 (Python 3.13, stdlib only).
+"""Copy the bundled entry image to the output directory.
 
-The entry image is drawn in advance and shipped as entry.png beside this file;
-the program copies it to the output directory the grader provides. No network,
-no third-party imports: shutil and os only, so it runs in the stdlib-only
-grader sandbox. Both runs write the same bytes because the source file never
-changes between runs.
+The entry image is entry.png in this repository. The grader runs this
+program twice with no network, and both runs must write the same bytes,
+so this is a plain byte-for-byte copy using only the standard library.
+copyfile (not copy2) is deliberate: it copies bytes only, never metadata,
+so the two graded runs always produce identical output.
 """
 
 import os
 import shutil
+from pathlib import Path
 
-# Determinism note: copyfile preserves the shipped bytes exactly, so the two
-# grader runs produce byte-identical output by construction.
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
-os.makedirs(OUT_DIR, exist_ok=True)
-shutil.copyfile(
-    os.path.join(HERE, "entry.png"),
-    os.path.join(OUT_DIR, "entry.png"),
-)
+def main():
+    here = Path(__file__).resolve().parent
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(here / "entry.png", out_dir / "entry.png")
+
+
+if __name__ == "__main__":
+    main()
