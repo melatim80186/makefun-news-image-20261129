@@ -502,14 +502,15 @@ def draw_image(out_path):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "entry.png")
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", os.getcwd())
+    out = os.path.join(outdir, "entry.png")
     try:
         draw_image(out)
         print("wrote", out)
-    except ImportError:
+    except (ImportError, OSError):
         bundled = os.path.join(here, "entry.png")
         if os.path.exists(bundled):
-            shutil.copy(bundled, os.path.join(os.getcwd(), "entry.png"))
+            shutil.copy(bundled, out)
             print("PIL unavailable; copied bundled entry.png")
         else:
             raise
