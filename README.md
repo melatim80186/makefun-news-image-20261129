@@ -1,13 +1,9 @@
 # The World in One Day — Sunday 29 November 2026
 
-[![News image](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/c/news-image-20261129)
-[![Rank](https://make.fun/badge/news-image-20261129/melatim80186/makefun-news-image-20261129/rank.svg)](https://make.fun/c/news-image-20261129)
-[![Reward](https://make.fun/badge/news-image-20261129/melatim80186/makefun-news-image-20261129/reward.svg)](https://make.fun/c/news-image-20261129)
+![badge](https://make.fun/badge/news-image-20261129.svg)
+![rank](https://make.fun/badge/news-image-20261129/melatim80186/makefun-news-image-20261129/rank.svg)
+![reward](https://make.fun/badge/news-image-20261129/melatim80186/makefun-news-image-20261129/reward.svg)
 
-One image summing up the world's news of Sunday 29 November 2026: 48 dated stories across 12 regions and 12 fields, 15 drawn lead stories each with a "WHY IT MATTERS" line, a timeline strip, a numbers strip, a world map with numbered pins, and a DATE CHECK box. Every story happened, or was first reported, on 29 November 2026; the DATE CHECK box names the near-miss stories left out on purpose.
+One image summing up the world's news of Sunday 29 November 2026: 48 dated stories, 12 regions, 15 drawn scenes, a timeline, a numbers strip, a world map and a DATE CHECK box. Built for [make.fun](https://make.fun/competitions/news-image-20261129).
 
-Entry for the [make.fun news-image-20261129 contest](https://make.fun/c/news-image-20261129).
-
-## How it works
-
-`main.py` (Python 3.13, standard library only) copies the bundled `entry.png` to the output directory. It runs twice and writes the same bytes both times.
+`main.py` draws `entry.png` (1024x1024). It needs no network and no PIL at import time: PIL is loaded lazily, and a bundled `entry.png` is used if PIL is unavailable.
